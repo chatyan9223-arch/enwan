@@ -52,6 +52,7 @@
     }
     .brand-name { font-size: 15px; font-weight: 750; letter-spacing: .2px; }
     .brand-sub { margin-top: 3px; color: #9aa5b5; font-size: 9px; letter-spacing: 1.7px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
     .session {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px;
@@ -59,6 +60,15 @@
     }
     .session-dot { width: 7px; height: 7px; border-radius: 50%; background: #25b779; }
     .session strong { color: #26354e; font-weight: 700; }
+    .my-password-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 38px; padding: 0 14px; border: 1px solid #d8e5ff;
+      border-radius: 999px; color: #245fc8; background: #f2f6ff;
+      cursor: pointer; font-size: 12px; font-weight: 700; white-space: nowrap;
+      transition: .18s;
+    }
+    .my-password-btn:hover { border-color: #a9c4ff; background: #e9f1ff; }
+    .my-password-btn svg { width: 15px; height: 15px; }
     main { width: min(100% - 36px, 860px); margin: 48px auto 64px; }
     .intro { margin-bottom: 25px; }
     .eyebrow {
@@ -73,17 +83,12 @@
       margin-bottom: 15px; border: 1px solid rgba(228,234,243,.95);
       border-radius: var(--radius); background: #fff; box-shadow: var(--shadow);
     }
-    .search-panel, .filters { padding: 21px 23px 23px; }
-    .section-label {
-      display: flex; align-items: center; gap: 8px;
-      margin-bottom: 12px; color: #536078; font-size: 13px; font-weight: 700;
+    .search-panel { padding: 17px; }
+    .search-toolbar {
+      display: grid; grid-template-columns: minmax(260px, 1.55fr) minmax(150px, 1fr) minmax(150px, 1fr);
+      gap: 12px; align-items: center;
     }
-    .step {
-      width: 21px; height: 21px; display: inline-grid; place-items: center;
-      border-radius: 7px; color: var(--blue); background: var(--blue-soft);
-      font-size: 10px; font-weight: 800;
-    }
-    .search-wrap { position: relative; }
+    .search-wrap { position: relative; min-width: 0; }
     .search-icon {
       position: absolute; top: 50%; left: 15px; width: 18px; height: 18px;
       transform: translateY(-50%); color: #98a4b5; pointer-events: none;
@@ -105,12 +110,7 @@
       color: #8995a6; background: transparent; cursor: pointer; font-size: 19px;
     }
     .clear-search:hover { color: #44536b; background: #eef2f7; }
-    .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .field label {
-      display: block; margin-bottom: 10px; color: #536078;
-      font-size: 13px; font-weight: 700;
-    }
-    .select-wrap { position: relative; }
+    .select-wrap { position: relative; min-width: 0; }
     .select-wrap::after {
       content: ""; position: absolute; top: 47%; right: 17px;
       width: 8px; height: 8px; border-right: 1.6px solid #8793a5;
@@ -197,14 +197,53 @@
       font-size: 15px; line-height: 1.5; font-weight: 800;
       letter-spacing: .45px; overflow-wrap: anywhere;
     }
-    .demo-note { display: block; margin-top: 9px; color: #899ab4; font-size: 11px; line-height: 1.65; }
-    .privacy-note {
-      display: flex; align-items: flex-start; gap: 9px;
-      margin-top: 17px; padding: 13px 15px; border-radius: 11px;
-      color: #758198; background: rgba(235,241,250,.75); font-size: 11px; line-height: 1.75;
+    .password-backdrop {
+      position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+      padding: 20px; background: rgba(17, 29, 49, .38);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
     }
-    .privacy-note svg { flex: 0 0 15px; margin-top: 1px; color: #7e91b0; }
-    footer { margin-top: 21px; color: #a2acba; text-align: center; font-size: 11px; line-height: 1.8; }
+    .password-backdrop[hidden] { display: none; }
+    .password-modal {
+      width: min(100%, 420px); padding: 23px;
+      border: 1px solid rgba(255,255,255,.75); border-radius: 20px;
+      background: #fff; box-shadow: 0 24px 80px rgba(18,38,72,.22);
+      animation: modal-in .18s ease-out;
+    }
+    @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .modal-kicker { color: var(--blue); font-size: 9px; font-weight: 800; letter-spacing: 1.7px; }
+    .modal-title { margin: 7px 0 0; color: var(--ink); font-size: 21px; font-weight: 780; letter-spacing: -.4px; }
+    .modal-close {
+      width: 32px; height: 32px; border: 0; border-radius: 9px;
+      color: #7e899a; background: #f2f5f9; cursor: pointer; font-size: 20px;
+    }
+    .modal-close:hover { color: #33435c; background: #e9eef5; }
+    .modal-caption { margin: 17px 0 10px; color: #7d899b; font-size: 12px; }
+    .password-display {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px; border: 1px solid #dce7f8; border-radius: 12px;
+      background: #f5f8ff;
+    }
+    .password-display code {
+      flex: 1; min-width: 0; color: #174da7; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px; font-weight: 800; overflow-wrap: anywhere;
+    }
+    .copy-password-btn {
+      flex: 0 0 auto; padding: 8px 11px; border: 0; border-radius: 8px;
+      color: #fff; background: var(--blue); cursor: pointer; font-size: 11px; font-weight: 700;
+    }
+    .copy-password-btn:hover { background: var(--blue-dark); }
+    @media (max-width: 700px) {
+      .search-toolbar { grid-template-columns: 1fr 1fr; }
+      .search-wrap { grid-column: 1 / -1; }
+    }
+    @media (max-width: 420px) {
+      .top-actions { gap: 6px; }
+      .session { padding: 8px 9px; font-size: 11px; }
+      .my-password-btn { min-height: 35px; padding: 0 10px; font-size: 11px; }
+      .search-toolbar { grid-template-columns: 1fr; }
+      .search-wrap { grid-column: auto; }
+    }
     .toast {
       position: fixed; z-index: 20; left: 50%; bottom: 26px;
       transform: translate(-50%, 10px); opacity: 0; pointer-events: none;
@@ -217,11 +256,10 @@
       .topbar { height: 63px; padding: 0 15px; }
       .brand-mark { width: 33px; height: 33px; }
       .brand-name { font-size: 14px; }
-      .session { gap: 6px; padding: 8px 10px; font-size: 10px; }
+      .session { gap: 6px; padding: 8px 10px; font-size: 11px; }
       main { width: min(100% - 28px, 860px); margin-top: 35px; }
       .intro { margin-bottom: 21px; }
-      .search-panel, .filters { padding: 18px; }
-      .filters { grid-template-columns: 1fr; gap: 17px; }
+      .search-panel { padding: 14px; }
       .result-head { padding: 17px 18px; }
       .result-body { padding: 20px 18px 23px; }
       .contact-row { grid-template-columns: 82px minmax(0,1fr); gap: 8px; padding: 11px 0; }
@@ -242,7 +280,13 @@
         <div class="brand-sub">ENWAN MEDIA · WORKSPACE</div>
       </div>
     </div>
-    <div class="session"><span class="session-dot"></span><span>演示登录：</span><strong id="currentUserName">张三</strong></div>
+    <div class="top-actions">
+      <div class="session"><span class="session-dot"></span><strong id="currentUserName">张三</strong></div>
+      <button id="viewMyPasswordBtn" class="my-password-btn" type="button" aria-haspopup="dialog" aria-controls="passwordDialog">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7"/></svg>
+        我的密码
+      </button>
+    </div>
   </header>
 
   <main>
@@ -253,25 +297,17 @@
     </section>
 
     <section class="panel search-panel" aria-label="搜索员工">
-      <div class="section-label"><span class="step">01</span>搜索同事</div>
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/>
-          <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
-        <input id="searchInput" class="search-input" type="search" autocomplete="off"
-          placeholder="输入姓名、联系电话或邮箱进行搜索" aria-label="搜索姓名、电话或邮箱">
-        <button id="clearSearch" class="clear-search" type="button" aria-label="清空搜索">×</button>
-      </div>
-    </section>
-
-    <section class="panel filters" aria-label="部门和人员筛选">
-      <div class="field">
-        <label for="departmentSelect"><span class="step">02</span>选择部门</label>
+      <div class="search-toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/>
+            <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" autocomplete="off"
+            placeholder="搜索姓名 / 电话 / 邮箱" aria-label="搜索姓名、电话或邮箱">
+          <button id="clearSearch" class="clear-search" type="button" aria-label="清空搜索">×</button>
+        </div>
         <div class="select-wrap"><select id="departmentSelect" aria-label="选择部门"></select></div>
-      </div>
-      <div class="field">
-        <label for="personSelect"><span class="step">03</span>选择人员</label>
         <div class="select-wrap"><select id="personSelect" aria-label="选择人员"></select></div>
       </div>
     </section>
@@ -295,17 +331,22 @@
       </div>
     </section>
 
-    <div class="privacy-note">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3 4.5 6v5.4c0 4.6 3.1 7.8 7.5 9.6 4.4-1.8 7.5-5 7.5-9.6V6L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-        <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>本页面为交互演示，员工资料和密码均为虚构样例。正式接入时，员工信息必须由后端根据真实登录身份授权提供。不要将真实密码写入前端代码或公开仓库；正式系统建议提供本人修改或重置密码功能。</span>
-    </div>
 
-    <footer>恩万传媒 · 内部工作台<br>员工联系方式仅用于内部工作沟通</footer>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="passwordDialog" class="password-backdrop" hidden>
+    <section class="password-modal" role="dialog" aria-modal="true" aria-labelledby="passwordDialogTitle">
+      <div class="modal-head">
+        <div><div class="modal-kicker">ACCOUNT SECURITY</div><h2 class="modal-title" id="passwordDialogTitle">我的登录密码</h2></div>
+        <button id="closePasswordDialog" class="modal-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-caption">当前登录账号</p>
+      <div class="password-display">
+        <code id="myPasswordValue"></code>
+        <button id="copyMyPasswordBtn" class="copy-password-btn" type="button">复制密码</button>
+      </div>
+    </section>
+  </div>
 
   <script>
     /*
@@ -339,6 +380,11 @@
     const resultBody = document.getElementById("resultBody");
     const resultCount = document.getElementById("resultCount");
     const toast = document.getElementById("toast");
+    const viewMyPasswordBtn = document.getElementById("viewMyPasswordBtn");
+    const passwordDialog = document.getElementById("passwordDialog");
+    const closePasswordDialog = document.getElementById("closePasswordDialog");
+    const myPasswordValue = document.getElementById("myPasswordValue");
+    const copyMyPasswordBtn = document.getElementById("copyMyPasswordBtn");
 
     function element(tag, className, text) {
       const node = document.createElement(tag);
@@ -417,23 +463,6 @@
       );
 
       resultBody.append(header, contacts);
-
-      // 仅展示虚构演示密码；正式系统不得返回真实明文密码。
-      if (isSelf) {
-        const password = element("section", "password-demo");
-        const passwordHead = element("div", "password-head");
-        passwordHead.append(
-          element("span", "password-label", "本人登录密码"),
-          element("span", "password-tag", "演示 · 仅本人可见")
-        );
-        password.append(
-          passwordHead,
-          element("div", "password-value", employee.demoPassword || "未设置"),
-          element("span", "demo-note",
-            "以上为虚构测试字符串，只用于演示本人可见规则。真实系统应使用密码修改或重置流程，不应存储或返回明文密码。")
-        );
-        resultBody.append(password);
-      }
     }
 
     function refreshPeople() {
@@ -452,6 +481,7 @@
       }
 
       personSelect.disabled = false;
+      personSelect.add(new Option("选择人员", ""));
       filtered.forEach(function (employee) {
         personSelect.add(new Option(employee.name, employee.id));
       });
@@ -459,7 +489,7 @@
       const previousStillExists = filtered.some(function (employee) {
         return employee.id === previousId;
       });
-      personSelect.value = previousStillExists ? previousId : filtered[0].id;
+      personSelect.value = previousStillExists ? previousId : "";
       showSelectedPerson();
     }
 
@@ -494,8 +524,29 @@
       }
     }
 
+    function openMyPassword() {
+      const currentEmployee = DEMO_EMPLOYEES.find(function (employee) {
+        return employee.id === DEMO_CURRENT_USER_ID;
+      });
+      myPasswordValue.textContent = currentEmployee && currentEmployee.demoPassword
+        ? currentEmployee.demoPassword
+        : "暂未设置";
+      passwordDialog.hidden = false;
+      closePasswordDialog.focus();
+    }
+
+    function closeMyPassword() {
+      passwordDialog.hidden = true;
+      viewMyPasswordBtn.focus();
+    }
+
     function initialize() {
-      document.getElementById("currentUserName").textContent = "张三（演示）";
+      const currentEmployee = DEMO_EMPLOYEES.find(function (employee) {
+        return employee.id === DEMO_CURRENT_USER_ID;
+      });
+      document.getElementById("currentUserName").textContent =
+        currentEmployee ? currentEmployee.name : "当前用户";
+
       departmentSelect.add(new Option("全部部门", ""));
       const departments = Array.from(new Set(
         DEMO_EMPLOYEES.map(function (employee) { return employee.department; })
@@ -511,6 +562,19 @@
         searchInput.value = "";
         refreshPeople();
         searchInput.focus();
+      });
+
+      viewMyPasswordBtn.addEventListener("click", openMyPassword);
+      closePasswordDialog.addEventListener("click", closeMyPassword);
+      passwordDialog.addEventListener("click", function (event) {
+        if (event.target === passwordDialog) closeMyPassword();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !passwordDialog.hidden) closeMyPassword();
+      });
+      copyMyPasswordBtn.addEventListener("click", function () {
+        const value = myPasswordValue.textContent;
+        if (value && value !== "暂未设置") copyText(value);
       });
 
       refreshPeople();
