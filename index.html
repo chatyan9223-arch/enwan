@@ -175,16 +175,29 @@
     }
     .copy-btn:hover { border-color: #b9cefa; color: var(--blue); background: #f7faff; }
     .password-demo {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
-      margin-top: 18px; padding: 13px 15px;
-      border: 1px solid #dce9ff; border-radius: 11px; background: #f5f9ff;
+      display: block; width: 100%; margin-top: 20px; padding: 16px 17px;
+      border: 1px solid #cbdfff; border-radius: 13px;
+      background: linear-gradient(135deg, #f1f6ff 0%, #f8fbff 100%);
+      box-shadow: inset 3px 0 0 #4b86f5;
     }
-    .password-label { color: #5876a7; font-size: 12px; font-weight: 700; }
+    .password-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 11px;
+    }
+    .password-label { color: #355b98; font-size: 13px; font-weight: 750; }
+    .password-tag {
+      flex: 0 0 auto; padding: 4px 8px; border-radius: 6px;
+      color: #2865ca; background: #e3edff; font-size: 10px; font-weight: 700;
+    }
     .password-value {
-      color: #234f9d; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px; font-weight: 750; letter-spacing: .25px; overflow-wrap: anywhere;
+      display: block; width: 100%; padding: 12px 14px;
+      border: 1px solid #dce7f8; border-radius: 9px;
+      color: #174da7; background: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px; line-height: 1.5; font-weight: 800;
+      letter-spacing: .45px; overflow-wrap: anywhere;
     }
-    .demo-note { flex-basis: 100%; color: #899ab4; font-size: 11px; line-height: 1.65; }
+    .demo-note { display: block; margin-top: 9px; color: #899ab4; font-size: 11px; line-height: 1.65; }
     .privacy-note {
       display: flex; align-items: flex-start; gap: 9px;
       margin-top: 17px; padding: 13px 15px; border-radius: 11px;
@@ -407,12 +420,17 @@
 
       // 仅展示虚构演示密码；正式系统不得返回真实明文密码。
       if (isSelf) {
-        const password = element("div", "password-demo");
+        const password = element("section", "password-demo");
+        const passwordHead = element("div", "password-head");
+        passwordHead.append(
+          element("span", "password-label", "本人登录密码"),
+          element("span", "password-tag", "演示 · 仅本人可见")
+        );
         password.append(
-          element("span", "password-label", "本人登录密码 · 演示"),
-          element("span", "password-value", employee.demoPassword || "未设置"),
+          passwordHead,
+          element("div", "password-value", employee.demoPassword || "未设置"),
           element("span", "demo-note",
-            "以上为虚构测试字符串，只用于演示“本人可见、他人不可见”的界面规则。真实系统应使用密码修改或重置流程，不应存储或返回明文密码。")
+            "以上为虚构测试字符串，只用于演示本人可见规则。真实系统应使用密码修改或重置流程，不应存储或返回明文密码。")
         );
         resultBody.append(password);
       }
